@@ -1,0 +1,64 @@
+CEW Network URL Structure
+
+Main Pages:
+- Home: /
+- Ideas Hub: /ideas
+- Events: /events
+- Tech Hub: /tech
+- Property: /property
+- Growth: /growth
+- Referrals: /referrals
+
+Ideas Hub Section:
+- Ideas List: /ideas/list
+- Submit Idea: /ideas/submit
+- Latest Projects: /ideas/projects
+- Success Stories: /ideas/success
+- Innovation Team: /ideas/team
+
+Events Section:
+- Upcoming Events: /events/upcoming
+- Photo Gallery: /events/gallery
+- Event Videos: /events/videos
+- Event Highlights: /events/highlights
+
+Tech Hub Section:
+- Tech Blog: /tech/blog
+- Issues & Solutions: /tech/issues
+- Documentation: /tech/docs
+- Learning Resources: /tech/learn
+
+Property Section:
+- Properties for Sale: /property/sale
+- Properties for Rent: /property/rent
+- Locations: /property/locations
+- Post Property: /property/post
+
+Growth Section:
+- Company Stats: /growth/stats
+- Stock Updates: /growth/stocks
+- Market News: /growth/news
+- Goals & Targets: /growth/goals
+
+Referrals Section:
+- Job Openings: /referrals/jobs
+- Refer Candidate: /referrals/refer
+- My Referrals: /referrals/my-referrals
+- Referral Rewards: /referrals/rewards
+
+User Section:
+- Profile: /user/profile
+- Settings: /user/settings
+- Messages: /user/messages
+- Notifications: /user/notifications
+
+Search:
+- Search Results: /search
+- Advanced Search: /search/advanced
+
+API Endpoints:
+- Search API: /api/search
+- User API: /api/user
+- Ideas API: /api/ideas
+- Events API: /api/events
+- Messages API: /api/messages

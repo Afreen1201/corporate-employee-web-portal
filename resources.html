@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEW Network - Resources</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --gradient-start: #2193b0;
+            --gradient-end: #6dd5ed;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --hover-color: #1a7a94;
+        }
+
+        .resources-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.1;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .page-description {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 20px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar i {
+            color: white;
+            margin-right: 10px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .resource-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .resource-icon i {
+            color: white;
+            font-size: 24px;
+        }
+
+        .resource-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .resource-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .resource-type {
+            background: #f0f2f5;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--gradient-start);
+        }
+
+        .resource-link {
+            color: var(--gradient-start);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            color: var(--hover-color);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .category-tab {
+            background: var(--card-bg);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+        }
+
+        .category-tab:hover:not(.active) {
+            background: #f0f2f5;
+            transform: translateY(-2px);
+        }
+
+        .upload-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .upload-btn i {
+            font-size: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .resources-container {
+                padding: 15px;
+            }
+
+            .page-header {
+                padding: 30px;
+                text-align: center;
+            }
+
+            .search-bar {
+                margin: 20px auto 0;
+            }
+
+            .category-tabs {
+                padding-bottom: 5px;
+            }
+
+            .category-tab {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">CEW Network</div>
+                <nav class="nav-menu">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="profile.html">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="resources.html" class="active">
+                        <i class="fas fa-book"></i> Resources
+                    </a>
+                    <a href="#">
+                        <i class="fas fa-bell"></i> Notifications
+                    </a>
+                    <a href="login.html" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="resources-container">
+        <div class="page-header">
+            <h1 class="page-title">Resources Hub</h1>
+            <p class="page-description">
+                Access company documents, training materials, and resources. Everything you need to succeed in one place.
+            </p>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search resources...">
+            </div>
+        </div>
+
+        <div class="category-tabs">
+            <button class="category-tab active">All Resources</button>
+            <button class="category-tab">Documents</button>
+            <button class="category-tab">Training</button>
+            <button class="category-tab">Policies</button>
+            <button class="category-tab">Templates</button>
+            <button class="category-tab">Guidelines</button>
+        </div>
+
+        <div class="resources-grid">
+            <!-- Company Policies -->
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3 class="resource-title">Employee Handbook</h3>
+                <p class="resource-description">
+                    Comprehensive guide covering company policies, procedures, and employee benefits.
+                </p>
+                <div class="resource-meta">
+                    <span class="resource-type">Policy Document</span>
+                    <a href="#" class="resource-link">
+                        View <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Training Materials -->
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 class="resource-title">Technical Training</h3>
+                <p class="resource-description">
+                    Access our library of technical training materials, including video tutorials and documentation.
+                </p>
+                <div class="resource-meta">
+                    <span class="resource-type">Training</span>
+                    <a href="#" class="resource-link">
+                        Access <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Templates -->
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-copy"></i>
+                </div>
+                <h3 class="resource-title">Document Templates</h3>
+                <p class="resource-description">
+                    Standard templates for reports, presentations, and other business documents.
+                </p>
+                <div class="resource-meta">
+                    <span class="resource-type">Templates</span>
+                    <a href="#" class="resource-link">
+                        Download <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Guidelines -->
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3 class="resource-title">Style Guide</h3>
+                <p class="resource-description">
+                    Brand guidelines, writing style guide, and design principles for consistency.
+                </p>
+                <div class="resource-meta">
+                    <span class="resource-type">Guidelines</span>
+                    <a href="#" class="resource-link">
+                        View <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project Resources -->
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h3 class="resource-title">Project Templates</h3>
+                <p class="resource-description">
+                    Project management templates, timelines, and planning resources.
+                </p>
+                <div class="resource-meta">
+                    <span class="resource-type">Templates</span>
+                    <a href="#" class="resource-link">
+                        Download <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Security Guidelines -->
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="resource-title">Security Guidelines</h3>
+                <p class="resource-description">
+                    Security best practices, data protection policies, and compliance guidelines.
+                </p>
+                <div class="resource-meta">
+                    <span class="resource-type">Guidelines</span>
+                    <a href="#" class="resource-link">
+                        View <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <button class="upload-btn" title="Upload Resource">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <script>
+        // Add click handlers for category tabs
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEW Network - Employee Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --gradient-start: #2193b0;
+            --gradient-end: #6dd5ed;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --hover-color: #1a7a94;
+        }
+
+        .directory-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.1;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .page-description {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 20px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 10px;
+            font-size: 16px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar i {
+            color: white;
+            margin-right: 10px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #f0f2f5;
+            transform: translateY(-2px);
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .employee-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .employee-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .employee-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .employee-card:hover .employee-photo img {
+            transform: scale(1.1);
+        }
+
+        .employee-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .employee-title {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .employee-details {
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .detail-item i {
+            color: var(--gradient-start);
+        }
+
+        .employee-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn.outline {
+            background: transparent;
+            border: 2px solid var(--gradient-start);
+            color: var(--gradient-start);
+        }
+
+        .action-btn.outline:hover {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .directory-container {
+                padding: 15px;
+            }
+
+            .page-header {
+                padding: 30px;
+                text-align: center;
+            }
+
+            .search-bar {
+                margin: 20px auto 0;
+            }
+
+            .filters {
+                padding-bottom: 5px;
+            }
+
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">CEW Network</div>
+                <nav class="nav-menu">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="profile.html">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="events.html">
+                        <i class="fas fa-calendar"></i> Events
+                    </a>
+                    <a href="directory.html" class="active">
+                        <i class="fas fa-users"></i> Directory
+                    </a>
+                    <a href="resources.html">
+                        <i class="fas fa-book"></i> Resources
+                    </a>
+                    <a href="login.html" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="directory-container">
+        <div class="page-header">
+            <h1 class="page-title">Employee Directory</h1>
+            <p class="page-description">
+                Connect with your colleagues across all departments and locations. Find contact information and professional profiles.
+            </p>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search by name, department, or location...">
+            </div>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active">All Departments</button>
+            <button class="filter-btn">Engineering</button>
+            <button class="filter-btn">Marketing</button>
+            <button class="filter-btn">Sales</button>
+            <button class="filter-btn">Human Resources</button>
+            <button class="filter-btn">Finance</button>
+            <button class="filter-btn">Operations</button>
+        </div>
+
+        <div class="directory-grid">
+            <!-- Employee Cards -->
+            <div class="employee-card">
+                <div class="employee-photo">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3" alt="John Doe">
+                </div>
+                <h3 class="employee-name">John Doe</h3>
+                <p class="employee-title">Senior Software Engineer</p>
+                <div class="employee-details">
+                    <div class="detail-item">
+                        <i class="fas fa-building"></i>
+                        <span>Engineering Department</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>San Francisco, CA</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>john.doe@company.com</span>
+                    </div>
+                </div>
+                <div class="employee-actions">
+                    <button class="action-btn">Connect</button>
+                    <button class="action-btn outline">Message</button>
+                </div>
+            </div>
+
+            <div class="employee-card">
+                <div class="employee-photo">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3" alt="Jane Smith">
+                </div>
+                <h3 class="employee-name">Jane Smith</h3>
+                <p class="employee-title">Marketing Manager</p>
+                <div class="employee-details">
+                    <div class="detail-item">
+                        <i class="fas fa-building"></i>
+                        <span>Marketing Department</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>New York, NY</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>jane.smith@company.com</span>
+                    </div>
+                </div>
+                <div class="employee-actions">
+                    <button class="action-btn">Connect</button>
+                    <button class="action-btn outline">Message</button>
+                </div>
+            </div>
+
+            <div class="employee-card">
+                <div class="employee-photo">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3" alt="Mike Johnson">
+                </div>
+                <h3 class="employee-name">Mike Johnson</h3>
+                <p class="employee-title">Sales Director</p>
+                <div class="employee-details">
+                    <div class="detail-item">
+                        <i class="fas fa-building"></i>
+                        <span>Sales Department</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Chicago, IL</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>mike.johnson@company.com</span>
+                    </div>
+                </div>
+                <div class="employee-actions">
+                    <button class="action-btn">Connect</button>
+                    <button class="action-btn outline">Message</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add click handlers for filter buttons
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                // Add active class to clicked button
+                button.classList.add('active');
+                // Filter functionality would go here
+            });
+        });
+    </script>
+</body>
+
+</html>
